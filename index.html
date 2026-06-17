@@ -2,225 +2,617 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#02040a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>WEBFLIX Downloader</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* ═══════════════════════════════════════════
+   WEBFLIX Downloader — Premium Mobile UI
+   Design: Outfit + Dark Glass + Smooth Motion
+   ═══════════════════════════════════════════ */
+
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#02040a;--card:#0a0d14;--border:#1a1d28;--accent:#6366f1;--accent2:#818cf8;--text:#e2e8f0;--dim:#64748b;--green:#22c55e;--red:#ef4444;--glass:rgba(15,18,28,.85)}
-html{height:100%}
-body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--accent2);text-decoration:none}
+:root{
+  --bg:#02040a;
+  --bg-elevated:#080b14;
+  --surface:rgba(12,15,24,.85);
+  --surface-hover:rgba(18,22,36,.9);
+  --border:rgba(255,255,255,.06);
+  --border-focus:rgba(99,102,241,.4);
+  --text-primary:#f0f2f5;
+  --text-secondary:#8b92a5;
+  --text-tertiary:#4a5068;
+  --accent:#6366f1;
+  --accent-light:#818cf8;
+  --accent-glow:rgba(99,102,241,.15);
+  --success:#34d399;
+  --success-glow:rgba(52,211,153,.1);
+  --error:#f87171;
+  --error-glow:rgba(248,113,113,.1);
+  --radius-sm:12px;
+  --radius-md:16px;
+  --radius-lg:20px;
+  --radius-xl:24px;
+  --radius-pill:999px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
 
-/* animated bg */
-.bg-mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.bg-mesh::before{content:'';position:absolute;width:600px;height:600px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(99,102,241,.12),transparent 70%);animation:drift 20s ease-in-out infinite}
-.bg-mesh::after{content:'';position:absolute;width:500px;height:500px;bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(168,85,247,.1),transparent 70%);animation:drift 25s ease-in-out infinite reverse}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(80px,60px)}}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text-primary);
+  font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;
+  min-height:100%;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
 
-.container{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:24px 20px;flex:1;display:flex;flex-direction:column}
+/* ── Ambient Background ── */
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.ambient .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35;will-change:transform}
+.ambient .orb-1{width:400px;height:400px;top:-100px;left:-100px;background:radial-gradient(circle,rgba(99,102,241,.4),transparent 70%);animation:orbit1 25s ease-in-out infinite}
+.ambient .orb-2{width:350px;height:350px;bottom:-80px;right:-80px;background:radial-gradient(circle,rgba(168,85,247,.3),transparent 70%);animation:orbit2 30s ease-in-out infinite}
+.ambient .orb-3{width:200px;height:200px;top:40%;left:60%;background:radial-gradient(circle,rgba(236,72,153,.2),transparent 70%);animation:orbit3 20s ease-in-out infinite}
+@keyframes orbit1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.1)}66%{transform:translate(-30px,70px) scale(.9)}}
+@keyframes orbit2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-50px,-40px) scale(1.15)}66%{transform:translate(40px,-60px) scale(.85)}}
+@keyframes orbit3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-80px,50px) scale(1.2)}}
 
-/* logo */
-.logo{text-align:center;margin-bottom:32px;padding-top:20px}
-.logo-icon{font-size:48px;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(99,102,241,.3))}
-.logo h1{font-size:32px;font-weight:800;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1.5px;line-height:1.1}
-.logo p{color:var(--dim);font-size:13px;margin-top:6px}
-.logo .tag{display:inline-block;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:var(--green);font-size:10px;padding:3px 10px;border-radius:20px;margin-top:8px;font-weight:600;letter-spacing:.5px}
+/* ── Grain Overlay ── */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:128px 128px;
+}
 
-/* glass card */
-.card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:16px;transition:border-color .3s}
-.card:focus-within{border-color:rgba(99,102,241,.3)}
-.card label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;font-weight:600}
+/* ── Layout ── */
+.app{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:calc(20px + var(--safe-top)) 20px calc(20px + var(--safe-bottom));flex:1;display:flex;flex-direction:column;width:100%}
 
-/* input */
-.url-wrap{position:relative}
-.url-input{width:100%;background:rgba(2,4,10,.6);border:1px solid var(--border);border-radius:14px;padding:16px 80px 16px 16px;color:var(--text);font-size:15px;outline:none;transition:all .25s;font-family:inherit}
-.url-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
-.url-input::placeholder{color:#1e293b}
-.paste-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:10px;padding:8px 12px;color:var(--accent2);font-size:12px;cursor:pointer;font-weight:600;transition:all .2s}
-.paste-btn:hover{background:rgba(99,102,241,.2)}
+/* ── Header ── */
+.header{text-align:center;padding:24px 0 32px;animation:fadeDown .6s cubic-bezier(.16,1,.3,1)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+.logo-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:64px;height:64px;border-radius:20px;margin-bottom:16px;
+  background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(168,85,247,.1));
+  border:1px solid rgba(99,102,241,.15);
+  font-size:32px;
+  box-shadow:0 8px 32px rgba(99,102,241,.1);
+  animation:pulse-glow 3s ease-in-out infinite;
+}
+@keyframes pulse-glow{0%,100%{box-shadow:0 8px 32px rgba(99,102,241,.1)}50%{box-shadow:0 8px 48px rgba(99,102,241,.2)}}
+.logo-title{font-size:28px;font-weight:800;letter-spacing:-1.5px;line-height:1;background:linear-gradient(135deg,#e0e7ff,#c7d2fe,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:13px;color:var(--text-tertiary);margin-top:6px;font-weight:400;letter-spacing:.3px}
+.logo-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:10px;padding:4px 12px;
+  background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.12);
+  border-radius:var(--radius-pill);font-size:10px;color:var(--success);
+  font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+}
+.logo-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--success);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* quality pills */
-.quality-row{display:flex;gap:8px;margin-top:16px}
-.quality-pill{flex:1;padding:12px 8px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--dim);font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .25s;position:relative;overflow:hidden}
-.quality-pill::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(168,85,247,.1));opacity:0;transition:opacity .25s}
-.quality-pill.active{border-color:var(--accent);color:#fff}
-.quality-pill.active::before{opacity:1}
-.quality-pill:hover{border-color:rgba(99,102,241,.4)}
-.quality-pill .badge{display:block;font-size:10px;color:var(--dim);font-weight:400;margin-top:2px}
+/* ── Glass Card ── */
+.glass{
+  background:var(--surface);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  transition:border-color .3s,box-shadow .3s;
+}
+.glass:focus-within{border-color:var(--border-focus);box-shadow:0 0 0 4px var(--accent-glow)}
+.glass + .glass{margin-top:12px}
 
-/* download btn */
-.dl-btn{width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:all .25s;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;font-family:inherit;letter-spacing:-.3px}
-.dl-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .6s}
+/* ── Input Section ── */
+.input-section{animation:fadeUp .6s .1s cubic-bezier(.16,1,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.field-label{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--text-tertiary);
+  text-transform:uppercase;letter-spacing:1.5px;
+  font-weight:600;margin-bottom:10px;
+}
+.field-label svg{width:14px;height:14px;opacity:.5}
+
+.url-field{
+  position:relative;display:flex;align-items:center;
+  background:rgba(2,4,10,.5);border:1px solid var(--border);
+  border-radius:var(--radius-md);transition:all .25s;overflow:hidden;
+}
+.url-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.url-field input{
+  flex:1;background:none;border:none;outline:none;
+  padding:16px 0 16px 16px;color:var(--text-primary);
+  font-size:15px;font-family:inherit;font-weight:400;
+  min-width:0;
+}
+.url-field input::placeholder{color:var(--text-tertiary);font-weight:300}
+.url-field .paste-btn{
+  flex-shrink:0;padding:8px 14px;margin:6px;
+  background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.12);
+  border-radius:10px;color:var(--accent-light);font-size:12px;
+  font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;
+  display:flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.url-field .paste-btn:active{transform:scale(.95);background:rgba(99,102,241,.15)}
+
+/* ── Quality Selector ── */
+.quality-section{margin-top:16px}
+.quality-label{
+  font-size:11px;color:var(--text-tertiary);
+  text-transform:uppercase;letter-spacing:1.5px;
+  font-weight:600;margin-bottom:10px;
+}
+.quality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quality-chip{
+  position:relative;padding:14px 8px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:transparent;color:var(--text-secondary);
+  font-size:14px;font-weight:600;cursor:pointer;text-align:center;
+  transition:all .25s;font-family:inherit;overflow:hidden;
+}
+.quality-chip::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(168,85,247,.08));
+  opacity:0;transition:opacity .25s;
+}
+.quality-chip.active{border-color:var(--accent);color:#fff}
+.quality-chip.active::before{opacity:1}
+.quality-chip:active{transform:scale(.96)}
+.quality-chip .q-badge{display:block;font-size:10px;color:var(--text-tertiary);font-weight:400;margin-top:2px;position:relative}
+
+/* ── Download Button ── */
+.btn-section{margin-top:16px;animation:fadeUp .6s .2s cubic-bezier(.16,1,.3,1) both}
+.dl-btn{
+  width:100%;padding:18px;border:none;border-radius:var(--radius-md);
+  background:linear-gradient(135deg,#6366f1,#7c3aed);
+  color:#fff;font-size:16px;font-weight:700;cursor:pointer;
+  transition:all .25s;font-family:inherit;letter-spacing:-.3px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 24px rgba(99,102,241,.25);
+}
+.dl-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,.12),transparent);
+  transform:translateX(-100%);transition:transform .5s;
+}
 .dl-btn:hover::before{transform:translateX(100%)}
-.dl-btn:active{transform:scale(.97)}
-.dl-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.dl-btn:active{transform:scale(.97);box-shadow:0 2px 12px rgba(99,102,241,.3)}
+.dl-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 .dl-btn:disabled::before{display:none}
-.dl-btn svg{width:20px;height:20px}
+.dl-btn svg{width:20px;height:20px;flex-shrink:0}
+.dl-btn .spinner{
+  width:20px;height:20px;border:2.5px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;
+  flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* status */
-.status{margin-top:16px;padding:16px 18px;border-radius:14px;display:none;font-size:14px;line-height:1.7;backdrop-filter:blur(10px)}
-.status.show{display:block;animation:fadeUp .3s ease}
-.status.info{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.15);color:var(--accent2)}
-.status.success{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);color:var(--green)}
-.status.error{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);color:var(--red)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* ── Progress ── */
+.progress-section{margin-top:16px;display:none;animation:fadeUp .3s ease}
+.progress-section.show{display:block}
+.progress-track{
+  width:100%;height:6px;background:rgba(255,255,255,.04);
+  border-radius:3px;overflow:hidden;position:relative;
+}
+.progress-fill{
+  height:100%;border-radius:3px;width:0%;
+  background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);
+  transition:width .4s cubic-bezier(.16,1,.3,1);
+  position:relative;
+}
+.progress-fill::after{
+  content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:12px;height:12px;border-radius:50%;
+  background:#fff;box-shadow:0 0 12px rgba(99,102,241,.6);
+  opacity:0;transition:opacity .3s;
+}
+.progress-fill[style*="width"]:not([style*="width: 0"])::after{opacity:1}
+.progress-info{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;font-size:11px;color:var(--text-tertiary);
+  font-family:'JetBrains Mono',monospace;
+}
 
-/* progress */
-.progress-wrap{margin-top:12px;display:none}
-.progress-wrap.show{display:block}
-.progress-bar{width:100%;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);border-radius:2px;width:0%;transition:width .3s ease}
-.progress-text{font-size:11px;color:var(--dim);margin-top:6px;text-align:right}
+/* ── Status ── */
+.status-section{margin-top:12px;display:none;animation:fadeUp .3s ease}
+.status-section.show{display:block}
+.status-box{
+  padding:14px 16px;border-radius:var(--radius-sm);
+  font-size:13px;line-height:1.6;display:flex;align-items:flex-start;gap:10px;
+}
+.status-box .icon{flex-shrink:0;font-size:16px;margin-top:1px}
+.status-box.info{background:var(--accent-glow);border:1px solid rgba(99,102,241,.15);color:var(--accent-light)}
+.status-box.success{background:var(--success-glow);border:1px solid rgba(52,211,153,.15);color:var(--success)}
+.status-box.error{background:var(--error-glow);border:1px solid rgba(248,113,113,.15);color:var(--error)}
 
-/* info card */
-.info-card{display:none;margin-top:16px}
-.info-card.show{display:block;animation:fadeUp .3s ease}
-.info-card .info-inner{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:start}
-.info-card .poster{width:60px;height:80px;border-radius:10px;object-fit:cover;background:var(--border);flex-shrink:0}
-.info-card .info-text h3{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.3}
-.info-card .meta{display:flex;gap:6px;flex-wrap:wrap}
-.info-card .meta span{background:rgba(99,102,241,.08);padding:3px 10px;border-radius:8px;font-size:11px;color:var(--accent2);border:1px solid rgba(99,102,241,.12);font-weight:500}
+/* ── Movie Info Card ── */
+.movie-card{margin-top:16px;display:none;animation:fadeUp .4s cubic-bezier(.16,1,.3,1)}
+.movie-card.show{display:block}
+.movie-inner{
+  display:flex;gap:16px;align-items:start;
+}
+.movie-poster{
+  width:72px;height:100px;border-radius:var(--radius-sm);
+  object-fit:cover;background:var(--bg-elevated);flex-shrink:0;
+  border:1px solid var(--border);
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+.movie-poster.hidden{display:none}
+.movie-info{flex:1;min-width:0}
+.movie-title{font-size:17px;font-weight:700;line-height:1.3;margin-bottom:6px;letter-spacing:-.3px}
+.movie-meta{display:flex;gap:6px;flex-wrap:wrap}
+.movie-tag{
+  padding:3px 10px;border-radius:var(--radius-pill);
+  font-size:11px;font-weight:500;
+  background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.12);
+  color:var(--accent-light);
+}
+.movie-tag.size{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.12);color:var(--success)}
 
-/* footer */
-.footer{text-align:center;padding:20px 0;color:#0f1218;font-size:11px;margin-top:auto}
+/* ── History ── */
+.history-section{margin-top:24px;animation:fadeUp .6s .3s cubic-bezier(.16,1,.3,1) both}
+.history-title{
+  font-size:11px;color:var(--text-tertiary);
+  text-transform:uppercase;letter-spacing:1.5px;
+  font-weight:600;margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.history-list{display:flex;flex-direction:column;gap:6px}
+.history-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:var(--radius-sm);
+  background:var(--surface);border:1px solid var(--border);
+  cursor:pointer;transition:all .2s;
+}
+.history-item:active{transform:scale(.98);background:var(--surface-hover)}
+.history-item .h-icon{font-size:20px;flex-shrink:0}
+.history-item .h-info{flex:1;min-width:0}
+.history-item .h-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item .h-meta{font-size:11px;color:var(--text-tertiary);margin-top:2px}
+.history-item .h-arrow{color:var(--text-tertiary);font-size:14px;flex-shrink:0}
+.history-empty{
+  text-align:center;padding:24px;
+  font-size:13px;color:var(--text-tertiary);
+}
 
-/* responsive */
-@media(max-width:400px){.container{padding:16px 14px}.logo h1{font-size:26px}.url-input{font-size:14px;padding:14px 72px 14px 14px}}
+/* ── Footer ── */
+.footer{
+  text-align:center;padding:32px 0 8px;
+  margin-top:auto;
+  animation:fadeUp .6s .4s cubic-bezier(.16,1,.3,1) both;
+}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:8px}
+.footer-links a{
+  font-size:12px;color:var(--text-tertiary);text-decoration:none;
+  transition:color .2s;
+}
+.footer-links a:hover{color:var(--text-secondary)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.08)}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;bottom:calc(24px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(100px);
+  padding:12px 20px;border-radius:var(--radius-pill);
+  background:var(--surface);border:1px solid var(--border);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  font-size:13px;color:var(--text-primary);font-weight:500;
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+  transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .4s;
+  opacity:0;z-index:100;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ── Responsive ── */
+@media(max-width:380px){
+  .app{padding:calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom))}
+  .logo-title{font-size:24px}
+  .logo-mark{width:56px;height:56px;font-size:28px}
+  .glass{padding:16px}
+  .url-field input{font-size:14px;padding:14px 0 14px 14px}
+  .quality-chip{padding:12px 6px;font-size:13px}
+  .movie-poster{width:60px;height:84px}
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.06);border-radius:2px}
+
+/* ── Selection ── */
+::selection{background:rgba(99,102,241,.3)}
+
+/* ── Touch highlight ── */
+-webkit-tap-highlight-color:transparent
+
+/* ── Shake animation for errors ── */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-6px)}
+  40%,80%{transform:translateX(6px)}
+}
+.shake{animation:shake .4s ease}
 </style>
 </head>
 <body>
 
-<div class="bg-mesh"></div>
+<div class="ambient"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div class="grain"></div>
 
-<div class="container">
-  <div class="logo">
-    <div class="logo-icon">🎬</div>
-    <h1>WEBFLIX<br>Downloader</h1>
-    <p>Paste link → Download langsung ke HP</p>
-    <div class="tag">100% CLIENT-SIDE · NO SERVER</div>
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-mark">🎬</div>
+    <div class="logo-title">WEBFLIX</div>
+    <div class="logo-sub">Download film langsung ke HP kamu</div>
+    <div class="logo-badge">100% Client-Side</div>
   </div>
 
-  <div class="card">
-    <label>Link Film / Series</label>
-    <div class="url-wrap">
-      <input class="url-input" id="url" type="url" placeholder="http://43.156.122.76:8080/movie/..." inputmode="url" autocomplete="off" spellcheck="false">
-      <button class="paste-btn" onclick="pasteClip()">📋 Tempel</button>
+  <!-- Input -->
+  <div class="glass input-section">
+    <div class="field-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+      Link Film
     </div>
-    <div class="quality-row">
-      <button class="quality-pill" data-q="1080" onclick="setQuality(this)">1080p<span class="badge">Full HD</span></button>
-      <button class="quality-pill active" data-q="720" onclick="setQuality(this)">720p<span class="badge">HD</span></button>
+    <div class="url-field">
+      <input id="url" type="url" placeholder="http://43.156.122.76:8080/movie/..." inputmode="url" autocomplete="off" spellcheck="false">
+      <button class="paste-btn" onclick="pasteClip()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Tempel
+      </button>
+    </div>
+
+    <div class="quality-section">
+      <div class="quality-label">Kualitas</div>
+      <div class="quality-grid">
+        <button class="quality-chip" data-q="1080" onclick="setQuality(this)">1080p<span class="q-badge">Full HD</span></button>
+        <button class="quality-chip active" data-q="720" onclick="setQuality(this)">720p<span class="q-badge">HD</span></button>
+        <button class="quality-chip" data-q="480" onclick="setQuality(this)">480p<span class="q-badge">SD</span></button>
+      </div>
     </div>
   </div>
 
-  <button class="dl-btn" id="dlBtn" onclick="startDownload()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    <span id="dlText">Download</span>
-  </button>
-
-  <div class="progress-wrap" id="progressWrap">
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-text" id="progressText"></div>
+  <!-- Download Button -->
+  <div class="btn-section">
+    <button class="dl-btn" id="dlBtn" onclick="startDownload()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="dlText">Download</span>
+    </button>
   </div>
 
-  <div class="status" id="status"></div>
+  <!-- Progress -->
+  <div class="progress-section" id="progressSection">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-info">
+      <span id="progressLabel">-</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
 
-  <div class="info-card" id="infoCard">
-    <div class="info-inner">
-      <img class="poster" id="poster" src="" alt="">
-      <div class="info-text">
-        <h3 id="infoTitle">-</h3>
-        <div class="meta">
-          <span id="infoYear">-</span>
-          <span id="infoQuality">-</span>
-          <span id="infoRes">-</span>
+  <!-- Status -->
+  <div class="status-section" id="statusSection">
+    <div class="status-box info" id="statusBox">
+      <span class="icon" id="statusIcon">📡</span>
+      <span id="statusText">-</span>
+    </div>
+  </div>
+
+  <!-- Movie Info -->
+  <div class="glass movie-card" id="movieCard">
+    <div class="movie-inner">
+      <img class="movie-poster hidden" id="poster" src="" alt="">
+      <div class="movie-info">
+        <div class="movie-title" id="movieTitle">-</div>
+        <div class="movie-meta">
+          <span class="movie-tag" id="movieYear">-</span>
+          <span class="movie-tag" id="movieQuality">-</span>
+          <span class="movie-tag size" id="movieSize">-</span>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="footer">Powered by ffmpeg.js · <a href="https://github.com/gyoomei/webflix-dl">GitHub</a></div>
+  <!-- History -->
+  <div class="history-section" id="historySection">
+    <div class="history-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Terakhir didownload
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-links">
+      <a href="https://github.com/gyoomei/webflix-dl" target="_blank">GitHub</a>
+      <a href="http://43.156.122.76:8080" target="_blank">WEBFLIX</a>
+    </div>
+    <div class="footer-copy">ffmpeg + HLS.js</div>
+  </div>
 </div>
 
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
 <script>
+/* ═══════════════════════════════════════════
+   WEBFLIX Downloader — Engine
+   ═══════════════════════════════════════════ */
+
 const WEBFLIX_API = 'http://43.156.122.76:8080';
 const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
+const STORAGE_KEY = 'webflix-dl-history';
 
 let selectedQuality = 720;
 let downloading = false;
-let aborted = false;
 
-// ── paste ──
+// ── Clipboard ──
 async function pasteClip() {
   try {
     const t = await navigator.clipboard.readText();
-    if (t) document.getElementById('url').value = t.trim();
-  } catch { setStatus('⚠️ Izinkan akses clipboard', 'error'); }
+    if (t) {
+      document.getElementById('url').value = t.trim();
+      showToast('📋 Link ditempel');
+    }
+  } catch {
+    showToast('⚠️ Izinkan akses clipboard');
+  }
 }
 
-// ── quality ──
+// ── Quality ──
 function setQuality(el) {
-  document.querySelectorAll('.quality-pill').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.quality-chip').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   selectedQuality = +el.dataset.q;
+  // Haptic feedback
+  if (navigator.vibrate) navigator.vibrate(10);
 }
 
-// ── helpers ──
-function setStatus(msg, type = 'info') {
-  const el = document.getElementById('status');
-  el.className = 'status show ' + type;
-  el.innerHTML = msg;
-}
-function setProgress(pct, text) {
-  document.getElementById('progressWrap').classList.add('show');
-  document.getElementById('progressFill').style.width = pct + '%';
-  if (text) document.getElementById('progressText').textContent = text;
-}
-function resetUI() {
-  downloading = false; aborted = false;
-  document.getElementById('dlBtn').disabled = false;
-  document.getElementById('dlText').textContent = 'Download';
+// ── Toast ──
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
-// ── fetch with CORS proxy fallback ──
+// ── Status ──
+function setStatus(msg, type = 'info', icon = '📡') {
+  const section = document.getElementById('statusSection');
+  const box = document.getElementById('statusBox');
+  const iconEl = document.getElementById('statusIcon');
+  const textEl = document.getElementById('statusText');
+  section.classList.add('show');
+  box.className = 'status-box ' + type;
+  iconEl.textContent = icon;
+  textEl.innerHTML = msg;
+}
+
+function hideStatus() {
+  document.getElementById('statusSection').classList.remove('show');
+}
+
+// ── Progress ──
+function setProgress(pct, label) {
+  const section = document.getElementById('progressSection');
+  const fill = document.getElementById('progressFill');
+  const pctEl = document.getElementById('progressPct');
+  const labelEl = document.getElementById('progressLabel');
+  section.classList.add('show');
+  fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  pctEl.textContent = Math.round(pct) + '%';
+  if (label) labelEl.textContent = label;
+}
+
+function hideProgress() {
+  document.getElementById('progressSection').classList.remove('show');
+  document.getElementById('progressFill').style.width = '0%';
+}
+
+// ── Movie Card ──
+function showMovieCard(title, year, quality, posterPath) {
+  const card = document.getElementById('movieCard');
+  card.classList.add('show');
+  document.getElementById('movieTitle').textContent = title;
+  document.getElementById('movieYear').textContent = year;
+  document.getElementById('movieQuality').textContent = quality;
+  document.getElementById('movieSize').textContent = '-';
+  const poster = document.getElementById('poster');
+  if (posterPath) {
+    poster.src = 'https://image.tmdb.org/t/p/w200' + posterPath;
+    poster.classList.remove('hidden');
+  } else {
+    poster.classList.add('hidden');
+  }
+}
+
+function updateMovieSize(sizeMB) {
+  document.getElementById('movieSize').textContent = sizeMB + ' MB';
+}
+
+function hideMovieCard() {
+  document.getElementById('movieCard').classList.remove('show');
+}
+
+// ── History ──
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; }
+}
+function addToHistory(item) {
+  const history = getHistory();
+  history.unshift(item);
+  if (history.length > 5) history.pop();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  renderHistory();
+}
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  const history = getHistory();
+  const section = document.getElementById('historySection');
+  if (history.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  list.innerHTML = history.map((h, i) => `
+    <div class="history-item" onclick="reuseHistory(${i})" style="animation:fadeUp .3s ${i * .05}s cubic-bezier(.16,1,.3,1) both">
+      <div class="h-icon">🎬</div>
+      <div class="h-info">
+        <div class="h-title">${esc(h.title)}</div>
+        <div class="h-meta">${h.year} · ${h.quality} · ${h.size || '-'}</div>
+      </div>
+      <div class="h-arrow">›</div>
+    </div>
+  `).join('');
+}
+function reuseHistory(i) {
+  const h = getHistory()[i];
+  if (h) {
+    document.getElementById('url').value = h.url;
+    showToast('🔗 Link dimuat dari history');
+  }
+}
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// ── Fetch helpers ──
 async function fetchWithProxy(url) {
   try {
-    // Try direct first
     const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (r.ok) return r;
   } catch {}
-  // Fallback to CORS proxy
   return fetch(CORS_PROXY + encodeURIComponent(url), { signal: AbortSignal.timeout(15000) });
 }
+async function fetchText(url) { const r = await fetchWithProxy(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); }
+async function fetchJSON(url) { const r = await fetchWithProxy(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
 
-async function fetchTextWithProxy(url) {
-  const r = await fetchWithProxy(url);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.text();
-}
-
-async function fetchJSONWithProxy(url) {
-  const r = await fetchWithProxy(url);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json();
-}
-
-// ── parse URL → slug ──
+// ── Parse ──
 function parseSlug(input) {
   try {
     const u = new URL(input.trim());
     const parts = u.pathname.replace(/^\/+/, '').split('/');
     if (parts[0] === 'movie' || parts[0] === 'series') return parts.join('/');
     return parts.pop();
-  } catch {
-    return input.trim().replace(/^\/+/, '');
-  }
+  } catch { return input.trim().replace(/^\/+/, ''); }
 }
 
-// ── parse m3u8 master → streams[] ──
-function parseMasterPlaylist(text, origin) {
-  const streams = [];
-  const lines = text.trim().split('\n');
+function parseMaster(text, origin) {
+  const streams = []; const lines = text.trim().split('\n');
   for (let i = 0; i < lines.length; i++) {
     if (lines[i].startsWith('#EXT-X-STREAM-INF:')) {
       const res = lines[i].match(/RESOLUTION=(\d+)x(\d+)/);
@@ -228,182 +620,132 @@ function parseMasterPlaylist(text, origin) {
       if (res && i + 1 < lines.length) {
         let url = lines[i + 1].trim();
         if (!url.startsWith('http')) url = origin + url;
-        streams.push({
-          width: +res[1], height: +res[2],
-          bandwidth: bw ? +bw[1] : 0,
-          url, label: `${res[2]}p`
-        });
+        streams.push({ width: +res[1], height: +res[2], bandwidth: bw ? +bw[1] : 0, url, label: `${res[2]}p` });
       }
     }
   }
   return streams.sort((a, b) => b.height - a.height);
 }
 
-// ── parse variant playlist → segment URLs[] ──
-function parseVariantPlaylist(text, origin) {
-  const segments = [];
-  const lines = text.trim().split('\n');
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (line && !line.startsWith('#')) {
-      if (line.startsWith('http')) {
-        segments.push(line);
-      } else {
-        segments.push(origin + line);
-      }
-    }
+function parseVariant(text, origin) {
+  const segs = []; const lines = text.trim().split('\n');
+  for (const line of lines) {
+    const l = line.trim();
+    if (l && !l.startsWith('#')) segs.push(l.startsWith('http') ? l : origin + l);
   }
-  return segments;
+  return segs;
 }
 
-// ── download segments → Blob ──
+// ── Download Engine ──
 async function downloadSegments(segments, signal) {
-  const chunks = [];
-  const total = segments.length;
-  let downloaded = 0;
-  let totalBytes = 0;
-  const concurrency = 4; // parallel downloads
+  const chunks = []; const total = segments.length;
+  let done = 0, bytes = 0;
+  const concurrency = 6;
 
-  // Download in batches
   for (let i = 0; i < total; i += concurrency) {
-    if (signal.aborted) throw new Error('Download dibatalkan');
-
+    if (signal.aborted) throw new Error('Dibatalkan');
     const batch = segments.slice(i, i + concurrency);
-    const results = await Promise.all(
-      batch.map(async (segUrl) => {
+    const results = await Promise.all(batch.map(async s => {
+      try {
+        const r = await fetch(s, { signal });
+        if (!r.ok) throw new Error();
+        return await r.arrayBuffer();
+      } catch {
         try {
-          const r = await fetch(segUrl, { signal });
-          if (!r.ok) throw new Error(`Segment ${r.status}`);
-          return await r.arrayBuffer();
-        } catch (e) {
-          // Retry once with CORS proxy
-          try {
-            const r2 = await fetch(CORS_PROXY + encodeURIComponent(segUrl), { signal });
-            return await r2.arrayBuffer();
-          } catch {
-            throw new Error(`Gagal download segment`);
-          }
-        }
-      })
-    );
-
-    for (const buf of results) {
-      chunks.push(buf);
-      totalBytes += buf.byteLength;
-    }
-    downloaded += batch.length;
-
-    const pct = Math.round((downloaded / total) * 100);
-    const sizeMB = (totalBytes / 1024 / 1024).toFixed(1);
-    setProgress(pct, `${downloaded}/${total} segments · ${sizeMB} MB`);
-    setStatus(`⬇️ Downloading segments: ${pct}%`, 'info');
+          const r2 = await fetch(CORS_PROXY + encodeURIComponent(s), { signal });
+          return await r2.arrayBuffer();
+        } catch { throw new Error('Gagal download segment'); }
+      }
+    }));
+    for (const buf of results) { chunks.push(buf); bytes += buf.byteLength; }
+    done += batch.length;
+    const pct = (done / total) * 100;
+    setProgress(pct, `${done}/${total} segments · ${(bytes / 1024 / 1024).toFixed(1)} MB`);
   }
-
   return new Blob(chunks, { type: 'video/mp4' });
 }
 
-// ── main ──
-document.getElementById('url').addEventListener('keydown', e => {
-  if (e.key === 'Enter') startDownload();
-});
+// ── Main ──
+document.getElementById('url').addEventListener('keydown', e => { if (e.key === 'Enter') startDownload(); });
+// Auto-load history
+renderHistory();
 
 async function startDownload() {
   if (downloading) return;
   const urlInput = document.getElementById('url').value.trim();
-  if (!urlInput) { setStatus('⚠️ Masukkan link dulu!', 'error'); return; }
+  if (!urlInput) {
+    setStatus('Masukkan link film dulu', 'error', '⚠️');
+    document.querySelector('.input-section').classList.add('shake');
+    setTimeout(() => document.querySelector('.input-section').classList.remove('shake'), 500);
+    return;
+  }
 
   downloading = true;
-  aborted = false;
   const btn = document.getElementById('dlBtn');
+  const btnText = document.getElementById('dlText');
   btn.disabled = true;
-  document.getElementById('dlText').textContent = 'Memproses...';
+  btnText.innerHTML = '<div class="spinner"></div> Memproses...';
+  hideMovieCard(); hideProgress(); hideStatus();
+
   const controller = new AbortController();
   const signal = controller.signal;
 
   try {
-    // 1. Parse slug
     const slug = parseSlug(urlInput);
     const isSeries = slug.startsWith('series/');
     const realSlug = isSeries ? slug.split('/')[1] : slug.split('/').pop();
     const contentType = isSeries ? 'series' : 'movie';
 
-    setStatus('📡 Mengambil info video...', 'info');
-    setProgress(2);
+    setStatus('Mengambil info video...', 'info', '📡');
+    setProgress(3, 'Connecting...');
 
-    // 2. Get movie detail
-    const detail = await fetchJSONWithProxy(`${WEBFLIX_API}/api/detail?slug=${encodeURIComponent(realSlug)}`);
+    const detail = await fetchJSON(`${WEBFLIX_API}/api/detail?slug=${encodeURIComponent(realSlug)}`);
     const contentId = detail.id;
     const title = detail.title || realSlug;
     const year = (detail.releaseDate || '').slice(0, 4);
     const quality = detail.quality || 'WEB-DL';
 
-    // Show info card
-    document.getElementById('infoCard').classList.add('show');
-    document.getElementById('infoTitle').textContent = title;
-    document.getElementById('infoYear').textContent = year;
-    document.getElementById('infoQuality').textContent = quality;
-    if (detail.posterPath) {
-      document.getElementById('poster').src = 'https://image.tmdb.org/t/p/w200' + detail.posterPath;
-      document.getElementById('poster').style.display = 'block';
-    } else {
-      document.getElementById('poster').style.display = 'none';
-    }
+    showMovieCard(title, year, quality, detail.posterPath);
+    setStatus(`<b>${esc(title)}</b> (${year}) — Mengambil stream...`, 'info', '🎬');
+    setProgress(6, 'Fetching stream...');
 
-    setStatus(`🎬 ${title} (${year}) — Mengambil stream URL...`, 'info');
-    setProgress(5);
-
-    // 3. Get play URL
     let playUrl = `${WEBFLIX_API}/api/play?content_id=${contentId}&content_type=${contentType}`;
-    if (isSeries) {
-      const parts = slug.split('/');
-      if (parts.length >= 4) playUrl += `&season=${parts[2]}&episode=${parts[3]}`;
-    }
-    const play = await fetchJSONWithProxy(playUrl);
+    if (isSeries) { const p = slug.split('/'); if (p.length >= 4) playUrl += `&season=${p[2]}&episode=${p[3]}`; }
+    const play = await fetchJSON(playUrl);
     const m3u8Url = play.m3u8;
 
-    setStatus(`📊 Memilih kualitas ${selectedQuality}p...`, 'info');
-    setProgress(8);
+    setStatus(`Memilih kualitas <b>${selectedQuality}p</b>...`, 'info', '📊');
+    setProgress(8, 'Parsing playlist...');
 
-    // 4. Parse master m3u8
     const origin = new URL(m3u8Url).origin;
-    const masterText = await fetchTextWithProxy(m3u8Url);
-    const streams = parseMasterPlaylist(masterText, origin);
+    const masterText = await fetchText(m3u8Url);
+    const streams = parseMaster(masterText, origin);
 
-    let selectedStream;
+    let selected;
     if (streams.length > 0) {
-      selectedStream = streams.reduce((best, s) =>
-        Math.abs(s.height - selectedQuality) < Math.abs(best.height - selectedQuality) ? s : best
-      );
-      document.getElementById('infoRes').textContent = selectedStream.label;
-      setStatus(`🎯 Kualitas: ${selectedStream.label} (${selectedStream.width}x${selectedStream.height})`, 'info');
+      selected = streams.reduce((best, s) => Math.abs(s.height - selectedQuality) < Math.abs(best.height - selectedQuality) ? s : best);
+      document.getElementById('movieQuality').textContent = selected.label;
     } else {
-      selectedStream = { url: m3u8Url, label: 'default', height: selectedQuality };
-    }
-    setProgress(10);
-
-    // 5. Parse variant playlist → segments
-    setStatus('📋 Parsing playlist...', 'info');
-    const variantText = await fetchTextWithProxy(selectedStream.url);
-    const variantOrigin = new URL(selectedStream.url).origin;
-    const segments = parseVariantPlaylist(variantText, variantOrigin);
-
-    if (segments.length === 0) {
-      throw new Error('Tidak ditemukan segment video dalam playlist');
+      selected = { url: m3u8Url, label: `${selectedQuality}p`, height: selectedQuality };
     }
 
-    setStatus(`⬇️ Downloading ${segments.length} segments...`, 'info');
+    setStatus(`Mengunduh <b>${selected.label}</b> — ${esc(title)}`, 'info', '⬇️');
+    setProgress(10, 'Loading segments...');
 
-    // 6. Download all segments
+    const variantText = await fetchText(selected.url);
+    const variantOrigin = new URL(selected.url).origin;
+    const segments = parseVariant(variantText, variantOrigin);
+
+    if (segments.length === 0) throw new Error('Tidak ada segment video ditemukan');
+
+    setStatus(`Mengunduh <b>${segments.length} segments</b> — mohon tunggu...`, 'info', '⬇️');
     const blob = await downloadSegments(segments, signal);
     const sizeMB = (blob.size / 1024 / 1024).toFixed(1);
-    document.getElementById('infoRes').textContent = `${selectedStream.label} · ${sizeMB} MB`;
-    setProgress(100, `${sizeMB} MB`);
+    updateMovieSize(sizeMB);
+    setProgress(100, `${sizeMB} MB — Selesai!`);
 
-    // 7. Trigger browser download
-    setStatus(`✅ Download selesai! (${sizeMB} MB) Menyimpan ke HP...`, 'success');
-
-    const filename = `${title}.${year}.${quality}.${selectedStream.label}.mp4`
-      .replace(/[^a-zA-Z0-9._-]/g, '.').replace(/\.+/g, '.');
+    // Save to download
+    const filename = `${title}.${year}.${quality}.${selected.label}.mp4`.replace(/[^a-zA-Z0-9._-]/g, '.').replace(/\.+/g, '.');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = filename;
@@ -412,16 +754,25 @@ async function startDownload() {
     a.remove();
     URL.revokeObjectURL(a.href);
 
-    setStatus(`🎉 ${filename} (${sizeMB} MB) — Tersimpan ke Downloads!`, 'success');
+    setStatus(`<b>Selesai!</b> ${filename} (${sizeMB} MB) — Tersimpan ke Downloads`, 'success', '✅');
+    showToast('🎉 Download selesai!');
+
+    addToHistory({ title, year, quality: selected.label, size: sizeMB + ' MB', url: urlInput });
+    if (navigator.vibrate) navigator.vibrate([50, 30, 50]);
 
   } catch (e) {
-    if (e.name === 'AbortError' || e.message === 'Download dibatalkan') {
-      setStatus('⚠️ Download dibatalkan', 'error');
+    if (e.name === 'AbortError' || e.message === 'Dibatalkan') {
+      setStatus('Download dibatalkan', 'error', '⚠️');
     } else {
-      setStatus(`❌ ${e.message}`, 'error');
+      setStatus(`<b>Error:</b> ${esc(e.message)}`, 'error', '❌');
+      document.querySelector('.glass').classList.add('shake');
+      setTimeout(() => document.querySelector('.glass').classList.remove('shake'), 500);
     }
+    hideProgress();
   } finally {
-    resetUI();
+    downloading = false;
+    btn.disabled = false;
+    btnText.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download';
   }
 }
 </script>
