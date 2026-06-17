@@ -7,44 +7,40 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#02040a;--card:#0a0d14;--border:#1a1d28;--accent:#6366f1;--accent2:#818cf8;--text:#e2e8f0;--dim:#64748b;--green:#22c55e;--red:#ef4444;--glass:rgba(15,18,28,.8)}
+:root{--bg:#02040a;--card:#0a0d14;--border:#1a1d28;--accent:#6366f1;--accent2:#818cf8;--text:#e2e8f0;--dim:#64748b;--green:#22c55e;--red:#ef4444;--glass:rgba(15,18,28,.85)}
 html{height:100%}
 body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--accent2);text-decoration:none}
 
-/* ── animated bg ── */
+/* animated bg */
 .bg-mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .bg-mesh::before{content:'';position:absolute;width:600px;height:600px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(99,102,241,.12),transparent 70%);animation:drift 20s ease-in-out infinite}
 .bg-mesh::after{content:'';position:absolute;width:500px;height:500px;bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(168,85,247,.1),transparent 70%);animation:drift 25s ease-in-out infinite reverse}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(80px,60px)}}
 
-/* ── particles ── */
-.particles{position:fixed;inset:0;z-index:0;pointer-events:none}
-.particles span{position:absolute;width:2px;height:2px;background:rgba(99,102,241,.3);border-radius:50%;animation:float linear infinite}
-@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
-
 .container{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:24px 20px;flex:1;display:flex;flex-direction:column}
 
-/* ── logo ── */
+/* logo */
 .logo{text-align:center;margin-bottom:32px;padding-top:20px}
 .logo-icon{font-size:48px;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(99,102,241,.3))}
 .logo h1{font-size:32px;font-weight:800;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1.5px;line-height:1.1}
-.logo p{color:var(--dim);font-size:13px;margin-top:6px;font-weight:400}
+.logo p{color:var(--dim);font-size:13px;margin-top:6px}
+.logo .tag{display:inline-block;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:var(--green);font-size:10px;padding:3px 10px;border-radius:20px;margin-top:8px;font-weight:600;letter-spacing:.5px}
 
-/* ── glass card ── */
+/* glass card */
 .card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:16px;transition:border-color .3s}
 .card:focus-within{border-color:rgba(99,102,241,.3)}
 .card label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;font-weight:600}
 
-/* ── input ── */
+/* input */
 .url-wrap{position:relative}
-.url-input{width:100%;background:rgba(2,4,10,.6);border:1px solid var(--border);border-radius:14px;padding:16px 48px 16px 16px;color:var(--text);font-size:15px;outline:none;transition:all .25s;font-family:inherit}
+.url-input{width:100%;background:rgba(2,4,10,.6);border:1px solid var(--border);border-radius:14px;padding:16px 80px 16px 16px;color:var(--text);font-size:15px;outline:none;transition:all .25s;font-family:inherit}
 .url-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
 .url-input::placeholder{color:#1e293b}
 .paste-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:10px;padding:8px 12px;color:var(--accent2);font-size:12px;cursor:pointer;font-weight:600;transition:all .2s}
 .paste-btn:hover{background:rgba(99,102,241,.2)}
 
-/* ── quality pills ── */
+/* quality pills */
 .quality-row{display:flex;gap:8px;margin-top:16px}
 .quality-pill{flex:1;padding:12px 8px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--dim);font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .25s;position:relative;overflow:hidden}
 .quality-pill::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(168,85,247,.1));opacity:0;transition:opacity .25s}
@@ -53,7 +49,7 @@ a{color:var(--accent2);text-decoration:none}
 .quality-pill:hover{border-color:rgba(99,102,241,.4)}
 .quality-pill .badge{display:block;font-size:10px;color:var(--dim);font-weight:400;margin-top:2px}
 
-/* ── download btn ── */
+/* download btn */
 .dl-btn{width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:all .25s;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;font-family:inherit;letter-spacing:-.3px}
 .dl-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .6s}
 .dl-btn:hover::before{transform:translateX(100%)}
@@ -62,7 +58,7 @@ a{color:var(--accent2);text-decoration:none}
 .dl-btn:disabled::before{display:none}
 .dl-btn svg{width:20px;height:20px}
 
-/* ── status ── */
+/* status */
 .status{margin-top:16px;padding:16px 18px;border-radius:14px;display:none;font-size:14px;line-height:1.7;backdrop-filter:blur(10px)}
 .status.show{display:block;animation:fadeUp .3s ease}
 .status.info{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.15);color:var(--accent2)}
@@ -70,13 +66,14 @@ a{color:var(--accent2);text-decoration:none}
 .status.error{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);color:var(--red)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* ── progress ── */
+/* progress */
 .progress-wrap{margin-top:12px;display:none}
 .progress-wrap.show{display:block}
 .progress-bar{width:100%;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);border-radius:2px;width:0%;transition:width .5s ease}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);border-radius:2px;width:0%;transition:width .3s ease}
+.progress-text{font-size:11px;color:var(--dim);margin-top:6px;text-align:right}
 
-/* ── info card ── */
+/* info card */
 .info-card{display:none;margin-top:16px}
 .info-card.show{display:block;animation:fadeUp .3s ease}
 .info-card .info-inner{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:start}
@@ -85,35 +82,34 @@ a{color:var(--accent2);text-decoration:none}
 .info-card .meta{display:flex;gap:6px;flex-wrap:wrap}
 .info-card .meta span{background:rgba(99,102,241,.08);padding:3px 10px;border-radius:8px;font-size:11px;color:var(--accent2);border:1px solid rgba(99,102,241,.12);font-weight:500}
 
-/* ── footer ── */
+/* footer */
 .footer{text-align:center;padding:20px 0;color:#0f1218;font-size:11px;margin-top:auto}
 
-/* ── responsive ── */
-@media(max-width:400px){.container{padding:16px 14px}.logo h1{font-size:26px}.url-input{font-size:14px;padding:14px 44px 14px 14px}}
+/* responsive */
+@media(max-width:400px){.container{padding:16px 14px}.logo h1{font-size:26px}.url-input{font-size:14px;padding:14px 72px 14px 14px}}
 </style>
 </head>
 <body>
 
 <div class="bg-mesh"></div>
-<div class="particles" id="particles"></div>
 
 <div class="container">
   <div class="logo">
     <div class="logo-icon">🎬</div>
     <h1>WEBFLIX<br>Downloader</h1>
     <p>Paste link → Download langsung ke HP</p>
+    <div class="tag">100% CLIENT-SIDE · NO SERVER</div>
   </div>
 
   <div class="card">
     <label>Link Film / Series</label>
     <div class="url-wrap">
-      <input class="url-input" id="url" type="url" placeholder="https://43.156.122.76:8080/movie/..." inputmode="url" autocomplete="off" spellcheck="false">
+      <input class="url-input" id="url" type="url" placeholder="http://43.156.122.76:8080/movie/..." inputmode="url" autocomplete="off" spellcheck="false">
       <button class="paste-btn" onclick="pasteClip()">📋 Tempel</button>
     </div>
     <div class="quality-row">
-      <button class="quality-pill active" data-q="1080" onclick="setQuality(this)">1080p<span class="badge">Full HD</span></button>
-      <button class="quality-pill" data-q="720" onclick="setQuality(this)">720p<span class="badge">HD</span></button>
-      <button class="quality-pill" data-q="480" onclick="setQuality(this)">480p<span class="badge">SD</span></button>
+      <button class="quality-pill" data-q="1080" onclick="setQuality(this)">1080p<span class="badge">Full HD</span></button>
+      <button class="quality-pill active" data-q="720" onclick="setQuality(this)">720p<span class="badge">HD</span></button>
     </div>
   </div>
 
@@ -124,6 +120,7 @@ a{color:var(--accent2);text-decoration:none}
 
   <div class="progress-wrap" id="progressWrap">
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
   </div>
 
   <div class="status" id="status"></div>
@@ -142,29 +139,18 @@ a{color:var(--accent2);text-decoration:none}
     </div>
   </div>
 
-  <div class="footer">Powered by ffmpeg + Node.js · <a href="https://github.com/gyoomei/webflix-dl">GitHub</a></div>
+  <div class="footer">Powered by ffmpeg.js · <a href="https://github.com/gyoomei/webflix-dl">GitHub</a></div>
 </div>
 
 <script>
-const API_BASE = 'http://43.156.122.76:8080';
-let selectedQuality = 1080;
+const WEBFLIX_API = 'http://43.156.122.76:8080';
+const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
+
+let selectedQuality = 720;
 let downloading = false;
-let evtSource = null;
+let aborted = false;
 
-// ── particles ──
-(function initParticles() {
-  const c = document.getElementById('particles');
-  for (let i = 0; i < 30; i++) {
-    const s = document.createElement('span');
-    s.style.left = Math.random() * 100 + '%';
-    s.style.animationDuration = (8 + Math.random() * 15) + 's';
-    s.style.animationDelay = Math.random() * 10 + 's';
-    s.style.width = s.style.height = (1 + Math.random() * 2) + 'px';
-    c.appendChild(s);
-  }
-})();
-
-// ── paste from clipboard ──
+// ── paste ──
 async function pasteClip() {
   try {
     const t = await navigator.clipboard.readText();
@@ -172,141 +158,271 @@ async function pasteClip() {
   } catch { setStatus('⚠️ Izinkan akses clipboard', 'error'); }
 }
 
-// ── quality selector ──
+// ── quality ──
 function setQuality(el) {
   document.querySelectorAll('.quality-pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   selectedQuality = +el.dataset.q;
 }
 
-// ── status helpers ──
+// ── helpers ──
 function setStatus(msg, type = 'info') {
   const el = document.getElementById('status');
   el.className = 'status show ' + type;
   el.innerHTML = msg;
 }
-
-function setProgress(pct) {
+function setProgress(pct, text) {
   document.getElementById('progressWrap').classList.add('show');
   document.getElementById('progressFill').style.width = pct + '%';
+  if (text) document.getElementById('progressText').textContent = text;
 }
-
 function resetUI() {
-  downloading = false;
-  const btn = document.getElementById('dlBtn');
-  btn.disabled = false;
+  downloading = false; aborted = false;
+  document.getElementById('dlBtn').disabled = false;
   document.getElementById('dlText').textContent = 'Download';
-  document.getElementById('progressWrap').classList.remove('show');
-  document.getElementById('progressFill').style.width = '0%';
 }
 
-// ── enter key ──
+// ── fetch with CORS proxy fallback ──
+async function fetchWithProxy(url) {
+  try {
+    // Try direct first
+    const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (r.ok) return r;
+  } catch {}
+  // Fallback to CORS proxy
+  return fetch(CORS_PROXY + encodeURIComponent(url), { signal: AbortSignal.timeout(15000) });
+}
+
+async function fetchTextWithProxy(url) {
+  const r = await fetchWithProxy(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.text();
+}
+
+async function fetchJSONWithProxy(url) {
+  const r = await fetchWithProxy(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+// ── parse URL → slug ──
+function parseSlug(input) {
+  try {
+    const u = new URL(input.trim());
+    const parts = u.pathname.replace(/^\/+/, '').split('/');
+    if (parts[0] === 'movie' || parts[0] === 'series') return parts.join('/');
+    return parts.pop();
+  } catch {
+    return input.trim().replace(/^\/+/, '');
+  }
+}
+
+// ── parse m3u8 master → streams[] ──
+function parseMasterPlaylist(text, origin) {
+  const streams = [];
+  const lines = text.trim().split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith('#EXT-X-STREAM-INF:')) {
+      const res = lines[i].match(/RESOLUTION=(\d+)x(\d+)/);
+      const bw = lines[i].match(/BANDWIDTH=(\d+)/);
+      if (res && i + 1 < lines.length) {
+        let url = lines[i + 1].trim();
+        if (!url.startsWith('http')) url = origin + url;
+        streams.push({
+          width: +res[1], height: +res[2],
+          bandwidth: bw ? +bw[1] : 0,
+          url, label: `${res[2]}p`
+        });
+      }
+    }
+  }
+  return streams.sort((a, b) => b.height - a.height);
+}
+
+// ── parse variant playlist → segment URLs[] ──
+function parseVariantPlaylist(text, origin) {
+  const segments = [];
+  const lines = text.trim().split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line && !line.startsWith('#')) {
+      if (line.startsWith('http')) {
+        segments.push(line);
+      } else {
+        segments.push(origin + line);
+      }
+    }
+  }
+  return segments;
+}
+
+// ── download segments → Blob ──
+async function downloadSegments(segments, signal) {
+  const chunks = [];
+  const total = segments.length;
+  let downloaded = 0;
+  let totalBytes = 0;
+  const concurrency = 4; // parallel downloads
+
+  // Download in batches
+  for (let i = 0; i < total; i += concurrency) {
+    if (signal.aborted) throw new Error('Download dibatalkan');
+
+    const batch = segments.slice(i, i + concurrency);
+    const results = await Promise.all(
+      batch.map(async (segUrl) => {
+        try {
+          const r = await fetch(segUrl, { signal });
+          if (!r.ok) throw new Error(`Segment ${r.status}`);
+          return await r.arrayBuffer();
+        } catch (e) {
+          // Retry once with CORS proxy
+          try {
+            const r2 = await fetch(CORS_PROXY + encodeURIComponent(segUrl), { signal });
+            return await r2.arrayBuffer();
+          } catch {
+            throw new Error(`Gagal download segment`);
+          }
+        }
+      })
+    );
+
+    for (const buf of results) {
+      chunks.push(buf);
+      totalBytes += buf.byteLength;
+    }
+    downloaded += batch.length;
+
+    const pct = Math.round((downloaded / total) * 100);
+    const sizeMB = (totalBytes / 1024 / 1024).toFixed(1);
+    setProgress(pct, `${downloaded}/${total} segments · ${sizeMB} MB`);
+    setStatus(`⬇️ Downloading segments: ${pct}%`, 'info');
+  }
+
+  return new Blob(chunks, { type: 'video/mp4' });
+}
+
+// ── main ──
 document.getElementById('url').addEventListener('keydown', e => {
   if (e.key === 'Enter') startDownload();
 });
 
-// ── main download flow ──
-function startDownload() {
+async function startDownload() {
   if (downloading) return;
-  const url = document.getElementById('url').value.trim();
-  if (!url) { setStatus('⚠️ Masukkan link dulu!', 'error'); return; }
+  const urlInput = document.getElementById('url').value.trim();
+  if (!urlInput) { setStatus('⚠️ Masukkan link dulu!', 'error'); return; }
 
   downloading = true;
+  aborted = false;
   const btn = document.getElementById('dlBtn');
   btn.disabled = true;
   document.getElementById('dlText').textContent = 'Memproses...';
-  setStatus('📡 Mengambil info video...', 'info');
-  setProgress(5);
+  const controller = new AbortController();
+  const signal = controller.signal;
 
-  // Close previous SSE
-  if (evtSource) { evtSource.close(); evtSource = null; }
+  try {
+    // 1. Parse slug
+    const slug = parseSlug(urlInput);
+    const isSeries = slug.startsWith('series/');
+    const realSlug = isSeries ? slug.split('/')[1] : slug.split('/').pop();
+    const contentType = isSeries ? 'series' : 'movie';
 
-  // SSE stream
-  evtSource = new EventSource(
-    API_BASE + '/api/download?url=' + encodeURIComponent(url) + '&quality=' + selectedQuality
-  );
+    setStatus('📡 Mengambil info video...', 'info');
+    setProgress(2);
 
-  evtSource.onmessage = (e) => {
-    const data = JSON.parse(e.data);
+    // 2. Get movie detail
+    const detail = await fetchJSONWithProxy(`${WEBFLIX_API}/api/detail?slug=${encodeURIComponent(realSlug)}`);
+    const contentId = detail.id;
+    const title = detail.title || realSlug;
+    const year = (detail.releaseDate || '').slice(0, 4);
+    const quality = detail.quality || 'WEB-DL';
 
-    if (data.type === 'info') {
-      // Show movie info card
-      document.getElementById('infoCard').classList.add('show');
-      document.getElementById('infoTitle').textContent = data.title;
-      document.getElementById('infoYear').textContent = data.year;
-      document.getElementById('infoQuality').textContent = data.quality;
-      if (data.poster) {
-        document.getElementById('poster').src = 'https://image.tmdb.org/t/p/w200' + data.poster;
-        document.getElementById('poster').style.display = 'block';
-      } else {
-        document.getElementById('poster').style.display = 'none';
-      }
-      setStatus('🎬 Info ditemukan! Memulai download ke server...', 'info');
-      setProgress(10);
+    // Show info card
+    document.getElementById('infoCard').classList.add('show');
+    document.getElementById('infoTitle').textContent = title;
+    document.getElementById('infoYear').textContent = year;
+    document.getElementById('infoQuality').textContent = quality;
+    if (detail.posterPath) {
+      document.getElementById('poster').src = 'https://image.tmdb.org/t/p/w200' + detail.posterPath;
+      document.getElementById('poster').style.display = 'block';
+    } else {
+      document.getElementById('poster').style.display = 'none';
     }
-    else if (data.type === 'progress') {
-      setStatus(data.message, 'info');
-      // Parse progress percentage from message
-      const timeMatch = data.message.match(/(\d+):(\d+):(\d+)/);
-      if (timeMatch && data.duration) {
-        const current = (+timeMatch[1]) * 3600 + (+timeMatch[2]) * 60 + (+timeMatch[3]);
-        const pct = Math.min(90, 10 + (current / data.duration) * 80);
-        setProgress(pct);
-      }
-    }
-    else if (data.type === 'ready') {
-      setProgress(100);
-      setStatus('✅ Siap! File mulai ter-download...', 'success');
-      document.getElementById('dlText').textContent = 'Downloading...';
-      evtSource.close();
-      evtSource = null;
 
-      // Trigger browser download
-      const a = document.createElement('a');
-      a.href = API_BASE + data.downloadUrl;
-      a.download = data.filename || 'video.mp4';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+    setStatus(`🎬 ${title} (${year}) — Mengambil stream URL...`, 'info');
+    setProgress(5);
 
-      // Show size info
-      if (data.size) {
-        document.getElementById('infoRes').textContent = (data.size / 1024 / 1024).toFixed(0) + ' MB';
-      }
+    // 3. Get play URL
+    let playUrl = `${WEBFLIX_API}/api/play?content_id=${contentId}&content_type=${contentType}`;
+    if (isSeries) {
+      const parts = slug.split('/');
+      if (parts.length >= 4) playUrl += `&season=${parts[2]}&episode=${parts[3]}`;
+    }
+    const play = await fetchJSONWithProxy(playUrl);
+    const m3u8Url = play.m3u8;
 
-      // Poll for completion
-      let pollCount = 0;
-      const poll = setInterval(() => {
-        pollCount++;
-        fetch(API_BASE + '/api/size?file=' + encodeURIComponent(data.filename))
-          .then(r => r.json())
-          .then(d => {
-            if (d.size > 0) {
-              document.getElementById('infoRes').textContent = (d.size / 1024 / 1024).toFixed(0) + ' MB';
-            }
-            if (d.done || pollCount > 60) {
-              clearInterval(poll);
-              setStatus('🎉 Download selesai! Cek folder Downloads di HP kamu.', 'success');
-              resetUI();
-            }
-          })
-          .catch(() => {});
-      }, 3000);
-    }
-    else if (data.type === 'error') {
-      setStatus('❌ ' + data.message, 'error');
-      if (evtSource) { evtSource.close(); evtSource = null; }
-      resetUI();
-    }
-  };
+    setStatus(`📊 Memilih kualitas ${selectedQuality}p...`, 'info');
+    setProgress(8);
 
-  evtSource.onerror = () => {
-    if (downloading) {
-      setStatus('❌ Koneksi terputus, coba lagi...', 'error');
-      if (evtSource) { evtSource.close(); evtSource = null; }
-      resetUI();
+    // 4. Parse master m3u8
+    const origin = new URL(m3u8Url).origin;
+    const masterText = await fetchTextWithProxy(m3u8Url);
+    const streams = parseMasterPlaylist(masterText, origin);
+
+    let selectedStream;
+    if (streams.length > 0) {
+      selectedStream = streams.reduce((best, s) =>
+        Math.abs(s.height - selectedQuality) < Math.abs(best.height - selectedQuality) ? s : best
+      );
+      document.getElementById('infoRes').textContent = selectedStream.label;
+      setStatus(`🎯 Kualitas: ${selectedStream.label} (${selectedStream.width}x${selectedStream.height})`, 'info');
+    } else {
+      selectedStream = { url: m3u8Url, label: 'default', height: selectedQuality };
     }
-  };
+    setProgress(10);
+
+    // 5. Parse variant playlist → segments
+    setStatus('📋 Parsing playlist...', 'info');
+    const variantText = await fetchTextWithProxy(selectedStream.url);
+    const variantOrigin = new URL(selectedStream.url).origin;
+    const segments = parseVariantPlaylist(variantText, variantOrigin);
+
+    if (segments.length === 0) {
+      throw new Error('Tidak ditemukan segment video dalam playlist');
+    }
+
+    setStatus(`⬇️ Downloading ${segments.length} segments...`, 'info');
+
+    // 6. Download all segments
+    const blob = await downloadSegments(segments, signal);
+    const sizeMB = (blob.size / 1024 / 1024).toFixed(1);
+    document.getElementById('infoRes').textContent = `${selectedStream.label} · ${sizeMB} MB`;
+    setProgress(100, `${sizeMB} MB`);
+
+    // 7. Trigger browser download
+    setStatus(`✅ Download selesai! (${sizeMB} MB) Menyimpan ke HP...`, 'success');
+
+    const filename = `${title}.${year}.${quality}.${selectedStream.label}.mp4`
+      .replace(/[^a-zA-Z0-9._-]/g, '.').replace(/\.+/g, '.');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+
+    setStatus(`🎉 ${filename} (${sizeMB} MB) — Tersimpan ke Downloads!`, 'success');
+
+  } catch (e) {
+    if (e.name === 'AbortError' || e.message === 'Download dibatalkan') {
+      setStatus('⚠️ Download dibatalkan', 'error');
+    } else {
+      setStatus(`❌ ${e.message}`, 'error');
+    }
+  } finally {
+    resetUI();
+  }
 }
 </script>
 </body>

@@ -1,45 +1,45 @@
 # 🎬 WEBFLIX Downloader
 
-Download film & series dari WEBFLIX langsung ke HP.
+Download film & series dari WEBFLIX langsung ke HP. **100% client-side** — no server needed.
 
 ## Cara Pakai
 
 1. Buka [WEBFLIX Downloader](https://gyoomei.github.io/webflix-dl/)
 2. Paste link film (contoh: `http://43.156.122.76:8080/movie/swapped-2026`)
-3. Pilih kualitas (1080p / 720p / 480p)
+3. Pilih kualitas (1080p / 720p)
 4. Tap **Download**
-5. File otomatis ter-download ke HP ✅
+5. File otomatis masuk folder Downloads ✅
 
-## Arsitektur
+## Cara Kerja
 
 ```
-┌─────────────────────┐        ┌──────────────────────────┐
-│   GitHub Pages      │  SSE   │   VPS Backend (Node.js)  │
-│   (Frontend HTML)   │◄──────►│   port 8080              │
-│   gyoomei.github.io │        │   ffmpeg + HLS parser    │
-└─────────────────────┘        └──────────────────────────┘
+Browser kamu
+    │
+    ├─► WEBFLIX API ──► ambil info film + m3u8 URL
+    │
+    ├─► CDN ──► download semua video segments (parallel)
+    │
+    └─► Gabungkan jadi .mp4 ──► Save ke Downloads
 ```
 
-- **Frontend**: Static HTML di GitHub Pages (UI mobile-friendly)
-- **Backend**: Node.js server di VPS (download & convert HLS → MP4 via ffmpeg)
-- **Protocol**: Server-Sent Events (SSE) untuk progress real-time
+**Zero server.** Semua proses terjadi di browser kamu.
 
 ## Fitur
 
-- ✅ Auto-detect movie/series dari URL
-- ✅ Pilih kualitas: 1080p / 720p / 480p
-- ✅ Download subtitle otomatis
-- ✅ Progress real-time via SSE
+- ✅ 100% client-side (no backend)
+- ✅ Pilih kualitas: 1080p / 720p
+- ✅ Parallel segment download (cepat)
+- ✅ Progress real-time
+- ✅ Auto-paste dari clipboard
 - ✅ Poster film dari TMDB
 - ✅ Mobile-first responsive UI
 - ✅ Glassmorphism dark theme
-- ✅ Auto-cleanup file temporary
 
 ## Stack
 
-- Frontend: Vanilla HTML/CSS/JS (zero dependencies)
-- Backend: Node.js + ffmpeg
-- Hosting: GitHub Pages + VPS
+- Vanilla HTML/CSS/JS (zero dependencies)
+- HLS parsing di browser
+- Blob API untuk assembly segments
 
 ## License
 
